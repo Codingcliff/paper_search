@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaperPulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Research Control Room</p>
+        <h1>PaperPulse</h1>
+        <p class="subtitle">
+          Catch up on the newest AI papers in minutes. Scan trends, compare ideas, and ship your reading plan.
+        </p>
+      </section>
+
+      <section class="control-panel">
+        <div class="control-grid">
+          <label>
+            Topic
+            <select id="topicSelect"></select>
+          </label>
+          <label>
+            Source
+            <select id="sourceSelect">
+              <option value="all">All</option>
+              <option value="arxiv">arXiv</option>
+              <option value="pubmed">PubMed</option>
+            </select>
+          </label>
+          <label>
+            Focus query
+            <input id="queryInput" type="text" placeholder="e.g., world model, 3D Gaussian, reasoning" />
+          </label>
+          <label>
+            Time window (days)
+            <input id="daysInput" type="number" min="1" max="120" value="30" />
+          </label>
+          <label>
+            Paper limit
+            <input id="limitInput" type="number" min="5" max="100" value="40" />
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="loadBtn" class="btn btn-primary">Load Papers</button>
+          <button id="briefBtn" class="btn btn-secondary">Generate Briefing</button>
+          <button id="refreshTrendBtn" class="btn btn-secondary">Refresh Trends</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card">
+          <p class="stat-label">Papers loaded</p>
+          <p id="statCount" class="stat-value">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Published in 7 days</p>
+          <p id="statWeek" class="stat-value">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Average age</p>
+          <p id="statAge" class="stat-value">-</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Reading queue</p>
+          <p id="statQueue" class="stat-value">0</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Turbo Feed</h2>
+            <input id="searchInput" type="text" placeholder="Filter loaded papers..." />
+          </div>
+          <div id="paperFeed" class="paper-feed"></div>
+        </div>
+
+        <div class="pane side-pane">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="trends">Trend Radar</button>
+            <button class="tab-btn" data-tab="compare">Compare Lab</button>
+            <button class="tab-btn" data-tab="briefing">Briefing</button>
+            <button class="tab-btn" data-tab="queue">Queue</button>
+          </div>
+          <div id="tab-trends" class="tab-content active"></div>
+          <div id="tab-compare" class="tab-content"></div>
+          <div id="tab-briefing" class="tab-content"></div>
+          <div id="tab-queue" class="tab-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="paperCardTemplate">
+      <article class="paper-card">
+        <header>
+          <h3 class="paper-title"></h3>
+          <p class="paper-meta"></p>
+        </header>
+        <p class="paper-summary"></p>
+        <div class="chip-row"></div>
+        <footer class="paper-actions">
+          <label class="compare-tick">
+            <input type="checkbox" class="compare-checkbox" />
+            Compare
+          </label>
+          <button class="btn btn-tiny queue-btn">Save Queue</button>
+          <a target="_blank" rel="noopener noreferrer" class="btn btn-tiny ghost abs-link">Abstract</a>
+          <a target="_blank" rel="noopener noreferrer" class="btn btn-tiny ghost pdf-link">PDF</a>
+        </footer>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
